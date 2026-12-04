@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Undangan Pernikahan</title>
+  <style>
+    :root {
+      --bg: #12100e;
+      --card: #1c1815;
+      --text: #f5efe6;
+      --muted: #c8b9a6;
+      --gold: #d4af6a;
+      --border: rgba(212, 175, 106, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 24px 16px 60px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 22px;
+      margin-bottom: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .label {
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 34px;
+      font-weight: normal;
+      letter-spacing: 2px;
+      margin: 8px 0;
+    }
+
+    .amp {
+      font-size: 26px;
+      color: var(--gold);
+      margin: 4px 0;
+    }
+
+    h2 {
+      font-size: 24px;
+      font-weight: normal;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .date-main {
+      font-size: 16px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .quote {
+      font-style: italic;
+      color: var(--muted);
+      font-size: 15px;
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .time-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 6px;
+    }
+
+    .time-box span {
+      display: block;
+      font-size: 22px;
+      color: var(--gold);
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+    }
+
+    .time-box small {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+    }
+
+    .couple-grid {
+      display: grid;
+      gap: 18px;
+      margin-top: 10px;
+    }
+
+    .person-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .person-name {
+      font-size: 21px;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .guest-box {
+      margin: 16px 0;
+      padding: 14px;
+      border-radius: 10px;
+      background: rgba(212, 175, 106, 0.08);
+      border: 1px dashed var(--gold);
+    }
+
+    .guest-name {
+      font-size: 20px;
+      color: var(--gold);
+      font-weight: bold;
+      margin-top: 4px;
+    }
+
+    .info-list {
+      text-align: left;
+      margin: 16px auto;
+      max-width: 520px;
+      font-size: 15px;
+    }
+
+    .info-list p {
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 11px 22px;
+      background: var(--gold);
+      color: #16120e;
+      text-decoration: none;
+      border-radius: 8px;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+    }
+
+    .story-item {
+      text-align: left;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .story-item:last-child {
+      border-bottom: none;
+    }
+
+    .story-item strong {
+      display: block;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .rsvp-form {
+      text-align: left;
+      max-width: 520px;
+      margin: 0 auto;
+      font-family: Arial, sans-serif;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #12100e;
+      color: var(--text);
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      font-size: 14px;
+      color: var(--gold);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HERO -->
+    <section>
+      <div class="label" id="heroLabel"></div>
+      <h1 id="brideShort"></h1>
+      <div class="amp">&amp;</div>
+      <h1 id="groomShort"></h1>
+      <div class="date-main" id="eventDateText"></div>
+
+      <div class="countdown" id="countdown">
+        <div class="time-box"><span id="days">0</span><small>Hari</small></div>
+        <div class="time-box"><span id="hours">0</span><small>Jam</small></div>
+        <div class="time-box"><span id="minutes">0</span><small>Menit</small></div>
+        <div class="time-box"><span id="seconds">0</span><small>Detik</small></div>
+      </div>
+
+      <p class="quote" id="quoteText"></p>
+    </section>
+
+    <!-- MEMPELAI -->
+    <section>
+      <h2>Mempelai</h2>
+      <div class="couple-grid">
+        <div class="person-card">
+          <div class="person-name" id="brideFull"></div>
+          <p class="muted" id="brideParents"></p>
+          <p class="muted" id="brideIg"></p>
+        </div>
+        <div class="person-card">
+          <div class="person-name" id="groomFull"></div>
+          <p class="muted" id="groomParents"></p>
+          <p class="muted" id="groomIg"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DETAIL ACARA -->
+    <section>
+      <h2>Undangan</h2>
+      <p id="greetingText"></p>
+
+      <div class="guest-box">
+        <div class="muted">Kepada Yth. Bapak/Ibu/Saudara/i:</div>
+        <div class="guest-name" id="guestNameDisplay">Tamu Undangan</div>
+      </div>
+
+      <p class="muted" id="inviteIntro"></p>
+
+      <div class="info-list">
+        <p><strong>Tanggal:</strong> <span id="detailDate"></span></p>
+        <p><strong>Waktu:</strong> <span id="detailTime"></span></p>
+        <p><strong>Lokasi:</strong> <span id="detailVenue"></span></p>
+        <p><strong>Dress Code:</strong> <span id="detailDresscode"></span></p>
+        <p><strong>Catatan:</strong> <span id="detailNote"></span></p>
+      </div>
+
+      <a class="btn" id="mapsBtn" href="#" target="_blank" rel="noopener noreferrer">Buka Lokasi di Maps</a>
+    </section>
+
+    <!-- LIVE STREAMING -->
+    <section id="streamSection">
+      <h2>Siaran Langsung</h2>
+      <p class="muted" id="streamDesc"></p>
+      <a class="btn btn-outline" id="streamBtn" href="#" target="_blank" rel="noopener noreferrer">Tonton Live Streaming</a>
+    </section>
+
+    <!-- KISAH KAMI -->
+    <section>
+      <h2>Kisah Kami</h2>
+      <div id="storyContainer"></div>
+    </section>
+
+    <!-- KONFIRMASI KEHADIRAN / UCAPAN -->
+    <section>
+      <h2>Konfirmasi Kehadiran &amp; Ucapan</h2>
+      <form class="rsvp-form" id="rsvpForm">
+        <div class="form-group">
+          <label for="rsvpName">Nama Anda</label>
+          <input type="text" id="rsvpName" required placeholder="Masukkan nama Anda" />
+        </div>
+        <div class="form-group">
+          <label for="rsvpStatus">Konfirmasi Kehadiran</label>
+          <select id="rsvpStatus">
+            <option value="Hadir">Hadir</option>
+            <option value="Tidak Hadir">Tidak Hadir</option>
+            <option value="Masih Ragu">Masih Ragu</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="rsvpMessage">Ucapan &amp; Doa</label>
+          <textarea id="rsvpMessage" placeholder="Tulis ucapan atau doa terbaik untuk mempelai..."></textarea>
+        </div>
+        <button type="submit" class="btn">Kirim Konfirmasi</button>
+        <div class="status-msg" id="rsvpStatusMsg"></div>
+      </form>
+      <p class="muted" id="closingText" style="margin-top: 20px;"></p>
+    </section>
+  </div>
+
+  <script>
+    // =========================================================================
+    // BAGIAN INI SAJA YANG PERLU KAMU EDIT SENDIRI
+    // Format tanggal target: "YYYY-MM-DDTHH:MM:SS+07:00" (WIB = +07:00)
+    // =========================================================================
+    const CONFIG = {
+      heroLabel: "THE WEDDING OF",
+      brideShort: "GENDIS",
+      groomShort: "WAHYU",
+      brideFull: "Gendis Widhiwati",
+      brideParents: "Putri dari Bapak [Nama Ayah] & Ibu [Nama Ibu]",
+      brideIg: "Instagram: @username_wanita",
+
+      groomFull: "Wahyu Nugroho",
+      groomParents: "Putra dari Bapak [Nama Ayah] & Ibu [Nama Ibu]",
+      groomIg: "Instagram: @username_pria",
+
+      eventDateText: "Rabu, 31 Desember 2025",
+      targetISO: "2025-12-31T09:00:00+07:00",
+      detailTime: "09.00 WIB – Selesai",
+      detailVenue: "[Nama Gedung / Alamat Lengkap]",
+      detailDresscode: "[Warna Dress Code]",
+      detailNote: "Mohon maaf kami tidak menerima tamu di rumah.",
+      mapsUrl: "https://maps.google.com/?q=Indonesia",
+
+      quoteText:
+        "\"Di antara tanda-tanda (kebesaran)-Nya ialah bahwa Dia menciptakan pasangan-pasangan untukmu dari (jenis) dirimu sendiri agar kamu merasa tenteram kepadanya. Dia menjadikan di antaramu rasa cinta dan kasih sayang.\"",
+
+      greetingText: "Assalamualaikum Wr. Wb.",
+      inviteIntro:
+        "Dengan segala kerendahan hati kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara pernikahan kami.",
+
+      showLiveStream: true,
+      streamDesc:
+        "Bagi keluarga atau kerabat yang berhalangan hadir secara langsung, acara dapat diikuti melalui siaran langsung.",
+      streamUrl: "https://youtube.com",
+
+      story: [
+        { title: "Pertemuan", text: "[Cerita singkat pertemuan]" },
+        { title: "Perjalanan", text: "[Cerita singkat perjalanan hubungan]" },
+        { title: "Lamaran", text: "[Cerita singkat lamaran]" },
+        { title: "Pernikahan", text: "[Cerita singkat hari pernikahan]" }
+      ],
+
+      // Opsional: isi dengan URL Google Apps Script Web App jika ingin RSVP tersimpan otomatis ke Google Sheets
+      rsvpWebhookUrl: "",
+      whatsappTarget: "", // Contoh: "6281234567890" (opsional, dipakai jika rsvpWebhookUrl kosong)
+
+      closingText:
+        "Terima kasih atas kehadiran dan doa restu Bapak/Ibu/Saudara/i. Wassalamualaikum Wr. Wb."
+    };
+
+    // =========================================================================
+    // LOGIKA TAMPILAN (TIDAK PERLU DIUBAH)
+    // =========================================================================
+    document.title = `Undangan Pernikahan - ${CONFIG.brideShort} & ${CONFIG.groomShort}`;
+    document.getElementById("heroLabel").textContent = CONFIG.heroLabel;
+    document.getElementById("brideShort").textContent = CONFIG.brideShort;
+    document.getElementById("groomShort").textContent = CONFIG.groomShort;
+    document.getElementById("eventDateText").textContent = CONFIG.eventDateText;
+    document.getElementById("quoteText").textContent = CONFIG.quoteText;
+
+    document.getElementById("brideFull").textContent = CONFIG.brideFull;
+    document.getElementById("brideParents").textContent = CONFIG.brideParents;
+    document.getElementById("brideIg").textContent = CONFIG.brideIg;
+
+    document.getElementById("groomFull").textContent = CONFIG.groomFull;
+    document.getElementById("groomParents").textContent = CONFIG.groomParents;
+    document.getElementById("groomIg").textContent = CONFIG.groomIg;
+
+    document.getElementById("greetingText").textContent = CONFIG.greetingText;
+    document.getElementById("inviteIntro").textContent = CONFIG.inviteIntro;
+    document.getElementById("detailDate").textContent = CONFIG.eventDateText;
+    document.getElementById("detailTime").textContent = CONFIG.detailTime;
+    document.getElementById("detailVenue").textContent = CONFIG.detailVenue;
+    document.getElementById("detailDresscode").textContent = CONFIG.detailDresscode;
+    document.getElementById("detailNote").textContent = CONFIG.detailNote;
+    document.getElementById("mapsBtn").href = CONFIG.mapsUrl;
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const guestParam = urlParams.get("to");
+    const guestName = guestParam && guestParam.trim() ? guestParam.trim() : "Tamu Undangan";
+    document.getElementById("guestNameDisplay").textContent = guestName;
+    if (guestParam && guestParam.trim()) {
+      document.getElementById("rsvpName").value = guestName;
+    }
+
+    const streamSection = document.getElementById("streamSection");
+    if (CONFIG.showLiveStream) {
+      document.getElementById("streamDesc").textContent = CONFIG.streamDesc;
+      document.getElementById("streamBtn").href = CONFIG.streamUrl;
+    } else {
+      streamSection.style.display = "none";
+    }
+
+    const storyContainer = document.getElementById("storyContainer");
+    CONFIG.story.forEach((item) => {
+      const div = document.createElement("div");
+      div.className = "story-item";
+      div.innerHTML = `<strong>${item.title}</strong><p class="muted">${item.text}</p>`;
+      storyContainer.appendChild(div);
+    });
+
+    document.getElementById("closingText").textContent = CONFIG.closingText;
+
+    // Countdown
+    const targetTime = new Date(CONFIG.targetISO).getTime();
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = targetTime - now;
+      if (diff <= 0) {
+        document.getElementById("days").textContent = "0";
+        document.getElementById("hours").textContent = "0";
+        document.getElementById("minutes").textContent = "0";
+        document.getElementById("seconds").textContent = "0";
+        return;
+      }
+      document.getElementById("days").textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
+      document.getElementById("hours").textContent = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      document.getElementById("minutes").textContent = Math.floor((diff / (1000 * 60)) % 60);
+      document.getElementById("seconds").textContent = Math.floor((diff / 1000) % 60);
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Form RSVP
+    document.getElementById("rsvpForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const name = document.getElementById("rsvpName").value.trim();
+      const status = document.getElementById("rsvpStatus").value;
+      const message = document.getElementById("rsvpMessage").value.trim();
+      const statusMsg = document.getElementById("rsvpStatusMsg");
+
+      if (CONFIG.rsvpWebhookUrl) {
+        statusMsg.textContent = "Mengirim konfirmasi...";
+        try {
+          await fetch(CONFIG.rsvpWebhookUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name, status, message, time: new Date().toISOString() })
+          });
+          statusMsg.textContent = "Terima kasih! Konfirmasi dan ucapan Anda sudah tercatat.";
+          this.reset();
+        } catch (err) {
+          statusMsg.textContent = "Gagal mengirim otomatis. Silakan coba lagi.";
+        }
+      } else if (CONFIG.whatsappTarget) {
+        const text = encodeURIComponent(
+          `Halo, saya ${name}.\nKonfirmasi Kehadiran: ${status}\nUcapan: ${message || "-"}`
+        );
+        window.open(`https://wa.me/${CONFIG.whatsappTarget}?text=${text}`, "_blank", "noopener,noreferrer");
+        statusMsg.textContent = "Mengarahkan ke WhatsApp untuk mengirim konfirmasi...";
+      } else {
+        statusMsg.textContent = `Terima kasih, ${name} (${status}). Ucapan Anda sudah diterima.`;
+        this.reset();
+      }
+    });
+  </script>
+</body>
+</html>
